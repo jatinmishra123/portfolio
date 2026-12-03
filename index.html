@@ -288,6 +288,7 @@
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
       }
       .stat-number {
+        font-variant-numeric: tabular-nums;
         display: block;
         color: #ffbd39;
         font-size: 3rem;
@@ -990,6 +991,93 @@
     @media (max-width: 480px) {
       .back-to-top { bottom: 16px; left: 16px; width: 42px; height: 42px; font-size: 1.15rem; }
     }
+
+    /* --- Hero animated background (glow blobs + grid) --- */
+    .hero { overflow: hidden; }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 189, 57, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 189, 57, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    }
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.35;
+      will-change: transform;
+    }
+    .hero-blob.b1 { width: 380px; height: 380px; background: #ffbd39; top: -80px; left: -60px; animation: blob-a 16s ease-in-out infinite alternate; }
+    .hero-blob.b2 { width: 320px; height: 320px; background: #ff6b35; bottom: -90px; right: -40px; animation: blob-b 19s ease-in-out infinite alternate; }
+    .hero-blob.b3 { width: 240px; height: 240px; background: #ffbd39; top: 40%; left: 55%; opacity: 0.2; animation: blob-c 22s ease-in-out infinite alternate; }
+    @keyframes blob-a { to { transform: translate(180px, 120px) scale(1.15); } }
+    @keyframes blob-b { to { transform: translate(-200px, -100px) scale(1.2); } }
+    @keyframes blob-c { to { transform: translate(-260px, 60px) scale(0.85); } }
+
+    /* --- Tech stack scrolling strip --- */
+    .tech-strip {
+      background: #1d1d1d;
+      border-top: 1px solid #2c2c2c;
+      border-bottom: 1px solid #2c2c2c;
+      padding: 1.1rem 0;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .tech-strip-track {
+      display: flex;
+      width: max-content;
+      animation: tech-scroll 38s linear infinite;
+    }
+    .tech-strip:hover .tech-strip-track { animation-play-state: paused; }
+    .tech-strip-list {
+      display: flex;
+      gap: 1rem;
+      padding-right: 1rem;
+      list-style: none;
+      margin: 0;
+    }
+    .tech-strip-list li {
+      white-space: nowrap;
+      color: #eee;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: #262626;
+      border: 1px solid rgba(255, 189, 57, 0.25);
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      transition: color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .tech-strip-list li:hover { color: #ffbd39; border-color: #ffbd39; transform: translateY(-2px); }
+    .tech-strip-list li span { margin-right: 0.4rem; }
+    @keyframes tech-scroll { to { transform: translateX(-50%); } }
+
+    /* --- Scroll reveal (only active once JS adds .reveal-on to <html>) --- */
+    .reveal-on .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.22,1,.36,1);
+      transition-delay: var(--reveal-delay, 0s);
+    }
+    .reveal-on .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-blob, .tech-strip-track { animation: none; }
+      .tech-strip { overflow-x: auto; }
+      .reveal-on .reveal { opacity: 1; transform: none; transition: none; }
+    }
 </style>
   </head>
   <body>
@@ -1013,6 +1101,11 @@
     </nav>
 
     <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="hero-blob b1"></span>
+        <span class="hero-blob b2"></span>
+        <span class="hero-blob b3"></span>
+      </div>
       <div class="hero-content">
         <h1>Hello, I'm <span style="color: #ffbd39">Jatin Mishra</span></h1>
         <div class="typing" id="typing"></div>
@@ -1036,6 +1129,45 @@
         </div>
       </div>
     </section>
+
+    <div class="tech-strip" aria-label="Technologies I work with">
+      <div class="tech-strip-track">
+        <ul class="tech-strip-list">
+          <li><span>🐘</span>PHP</li>
+          <li><span>🔺</span>Laravel</li>
+          <li><span>⚛️</span>React.js</li>
+          <li><span>🟨</span>JavaScript</li>
+          <li><span>🐍</span>Python</li>
+          <li><span>🟢</span>Django</li>
+          <li><span>🔌</span>REST API</li>
+          <li><span>🐬</span>MySQL</li>
+          <li><span>🐘</span>PostgreSQL</li>
+          <li><span>🟩</span>Node.js</li>
+          <li><span>🅱️</span>Bootstrap</li>
+          <li><span>💲</span>jQuery</li>
+          <li><span>🛍️</span>Shopify</li>
+          <li><span>📊</span>Power BI</li>
+          <li><span>🌿</span>Git</li>
+        </ul>
+        <ul class="tech-strip-list" aria-hidden="true">
+          <li><span>🐘</span>PHP</li>
+          <li><span>🔺</span>Laravel</li>
+          <li><span>⚛️</span>React.js</li>
+          <li><span>🟨</span>JavaScript</li>
+          <li><span>🐍</span>Python</li>
+          <li><span>🟢</span>Django</li>
+          <li><span>🔌</span>REST API</li>
+          <li><span>🐬</span>MySQL</li>
+          <li><span>🐘</span>PostgreSQL</li>
+          <li><span>🟩</span>Node.js</li>
+          <li><span>🅱️</span>Bootstrap</li>
+          <li><span>💲</span>jQuery</li>
+          <li><span>🛍️</span>Shopify</li>
+          <li><span>📊</span>Power BI</li>
+          <li><span>🌿</span>Git</li>
+        </ul>
+      </div>
+    </div>
 
     <section class="intro-section">
       <div class="container">
@@ -1519,26 +1651,69 @@ window.onload = function () {
     document.getElementById("experience").textContent = experience;
 };
 </script>
-  
-  <div class="new-proj-toast" id="newProjToast">
-    <button class="npt-close" onclick="document.getElementById('newProjToast').classList.remove('show')">&times;</button>
-    <div class="npt-title">🎮 New Project!</div>
-    <div class="npt-text">I just launched a multiplayer Tic Tac Toe game — play against a friend or the computer!</div>
-    <a href="projects/" class="npt-link">Check it out →</a>
-  </div>
+<script>
+  // Scroll reveal for sections/cards + count-up for the stats numbers.
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!("IntersectionObserver" in window)) return;
 
-  <script>
-    (function () {
-      var expiry = new Date("2027-05-09T00:00:00");
-      if (new Date() >= expiry) return; // past expiry window, never show again
-      var toast = document.getElementById("newProjToast");
-      if (!toast) return;
-      setTimeout(function () {
-        toast.classList.add("show");
-        setTimeout(function () { toast.classList.remove("show"); }, 9000);
-      }, 1800);
-    })();
-  </script>
+    // --- Scroll reveal ---
+    var groups = [
+      ".intro-content h2", ".intro-content > p", ".highlight-item",
+      ".stat-item", ".cta-section h2", ".cta-section p", ".cta-buttons",
+      ".services-section h2", ".service-card",
+      ".testimonials-section h2", ".testimonial-card",
+      ".latest-projects h2", ".project-preview-card",
+      ".contact-preview h2"
+    ];
+    var targets = [];
+    groups.forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el, i) {
+        el.classList.add("reveal");
+        el.style.setProperty("--reveal-delay", (i % 4) * 0.12 + "s"); // stagger cards in a row
+        targets.push(el);
+      });
+    });
+    if (!reduce && targets.length) {
+      document.documentElement.classList.add("reveal-on");
+      var revealObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); revealObs.unobserve(e.target); }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+      targets.forEach(function (el) { revealObs.observe(el); });
+    }
+
+    // --- Count-up (runs after onload has filled in the experience number) ---
+    window.addEventListener("load", function () {
+      if (reduce) return;
+      var nums = document.querySelectorAll(".stats-section .stat-number");
+      var countObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          countObs.unobserve(e.target);
+          var el = e.target, text = el.textContent.trim();
+          var m = text.match(/^(\d+(?:\.\d+)?)(.*)$/);
+          if (!m) return;
+          var target = parseFloat(m[1]), suffix = m[2];
+          var decimals = (m[1].split(".")[1] || "").length;
+          var start = null, dur = 1600;
+          function step(t) {
+            if (start === null) start = t;
+            var p = Math.min((t - start) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = (target * eased).toFixed(decimals) + suffix;
+            if (p < 1) requestAnimationFrame(step); else el.textContent = text;
+          }
+          el.textContent = (0).toFixed(decimals) + suffix;
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.5 });
+      nums.forEach(function (n) { countObs.observe(n); });
+    });
+  })();
+</script>
+  
 
   <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">&#8593;</button>
 

@@ -569,6 +569,50 @@
         box-shadow: 0 8px 25px rgba(255, 189, 57, 0.3);
       }
 
+      /* Projects-by-technology counts */
+      .tech-count-section {
+        background: #222;
+        border-radius: 20px;
+        padding: 1.5rem 2rem;
+        margin-bottom: 2rem;
+      }
+      .tech-count-title {
+        color: #ffbd39;
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+      .tech-count-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.7rem;
+      }
+      .tech-count-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: #333;
+        border: 1px solid rgba(255, 189, 57, 0.3);
+        border-radius: 999px;
+        padding: 0.4rem 0.5rem 0.4rem 1rem;
+        color: #eee;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .tech-count-num {
+        background: linear-gradient(45deg, #ffbd39, #ff6b35);
+        color: #181818;
+        min-width: 1.8rem;
+        height: 1.8rem;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        padding: 0 0.4rem;
+      }
+
       /* Skills Section */
       .skills-section {
         background: #222;
@@ -1086,6 +1130,11 @@
     </div>
 
     <div class="projects-container">
+      <div class="tech-count-section">
+        <h3 class="tech-count-title">Projects by Technology</h3>
+        <div class="tech-count-grid" id="techCountGrid"></div>
+      </div>
+
       <div class="project-categories">
         <button class="category-btn active" onclick="filterProjects('all')">
           All Projects
@@ -1271,6 +1320,43 @@
               <span class="project-badge">
                 🏛️ Government Project
               </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-category="web backend">
+          <img loading="lazy"
+            src="../images/fitlantic-preview.svg"
+            alt="Fitlantic Fitness &amp; Wellness Platform Backend"
+            class="project-image"
+          />
+          <div class="project-content">
+            <h3 class="project-title">Fitlantic – Fitness &amp; Wellness Platform (Backend)</h3>
+            <p class="project-description">
+              Backend for a fitness and wellness platform, built with Django
+              REST Framework. It provides REST APIs for user authentication,
+              profile management and secure data handling.
+            </p>
+            <p class="project-features">
+              • User registration &amp; JWT authentication<br />• Google &amp; Apple login (OAuth 2.0)<br />• Profile &amp; password management<br />• PostgreSQL integration
+            </p>
+            <p class="project-features">
+              <strong>My responsibilities:</strong><br />
+              • Developed REST APIs using Django REST Framework<br />
+              • Implemented authentication &amp; authorization workflows<br />
+              • Created serializers for data validation<br />
+              • Integrated PostgreSQL with Django<br />
+              • Debugged backend issues and improved API reliability
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Django</span>
+              <span class="tech-tag">Django REST Framework</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">JWT</span>
+              <span class="tech-tag">OAuth 2.0</span>
+              <span class="tech-tag">REST API</span>
+              <span class="tech-tag">Git</span>
             </div>
           </div>
         </div>
@@ -1893,23 +1979,54 @@ window.onload = function () {
 };
 </script>
   
-  <div class="new-proj-toast" id="newProjToast">
-    <button class="npt-close" onclick="document.getElementById('newProjToast').classList.remove('show')">&times;</button>
-    <div class="npt-title">🎮 New Project!</div>
-    <div class="npt-text">I just launched a multiplayer Tic Tac Toe game — play against a friend or the computer!</div>
-    <a href="../projects/" class="npt-link">Check it out →</a>
-  </div>
-
   <script>
+    // Count how many project cards use each technology (one count per card).
     (function () {
-      var expiry = new Date("2027-05-09T00:00:00");
-      if (new Date() >= expiry) return; // past expiry window, never show again
-      var toast = document.getElementById("newProjToast");
-      if (!toast) return;
-      setTimeout(function () {
-        toast.classList.add("show");
-        setTimeout(function () { toast.classList.remove("show"); }, 9000);
-      }, 1800);
+      var groups = [
+        ["JavaScript", /javascript/i],
+        ["Python", /python/i],
+        ["PHP", /php/i],
+        ["Laravel", /laravel/i],
+        ["Django", /django/i],
+        ["React.js", /react/i],
+        ["Node.js / Express", /node|express/i],
+        ["HTML / CSS", /html|css/i],
+        ["Bootstrap", /bootstrap/i],
+        ["jQuery / AJAX", /jquery|ajax/i],
+        ["MySQL", /mysql/i],
+        ["PostgreSQL", /postgres/i],
+        ["MongoDB", /mongo/i],
+        ["REST API", /rest api/i],
+        ["Machine Learning", /machine learning|tensorflow|scikit|k-means|clustering|prophet|arima/i],
+        ["Power BI", /power bi|dax/i],
+        ["Data Analysis", /data analysis|data visualization|pandas|analytics/i]
+      ];
+      var cards = document.querySelectorAll(".projects-grid .project-card");
+      var counts = groups.map(function (g) {
+        var n = 0;
+        cards.forEach(function (card) {
+          var tags = card.querySelectorAll(".tech-tag");
+          for (var i = 0; i < tags.length; i++) {
+            if (g[1].test(tags[i].textContent)) { n++; break; }
+          }
+        });
+        return { name: g[0], count: n };
+      }).filter(function (c) { return c.count > 0; });
+      counts.sort(function (a, b) { return b.count - a.count; });
+
+      var grid = document.getElementById("techCountGrid");
+      if (!grid) return;
+      counts.forEach(function (c) {
+        var item = document.createElement("span");
+        item.className = "tech-count-item";
+        item.title = c.count + (c.count === 1 ? " project" : " projects");
+        item.textContent = c.name;
+        var num = document.createElement("span");
+        num.className = "tech-count-num";
+        num.textContent = c.count;
+        item.appendChild(num);
+        grid.appendChild(item);
+      });
     })();
   </script>
 

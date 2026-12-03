@@ -282,12 +282,85 @@
     .navbar > div:last-child > a:nth-child(5) { animation-delay: 0.54s; }
     .navbar > div:last-child > a:nth-child(6) { animation-delay: 0.61s; }
     /* --- End navbar entrance animation --- */
-.exp-meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-}
+    /* --- Company tenure (time worked at each company) --- */
+    .exp-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0.8rem 0 0.4rem;
+    }
+    .exp-dates {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ccc;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #2b2b2b;
+      border: 1px solid #3a3a3a;
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+    }
+    .exp-tenure {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      color: #181818;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      box-shadow: 0 3px 12px rgba(255, 189, 57, 0.25);
+    }
+    .exp-current {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #4ade80;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      background: rgba(74, 222, 128, 0.08);
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+    }
+    .exp-current::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: exp-pulse 1.6s infinite;
+    }
+    @keyframes exp-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+    .exp-tenure-bar {
+      height: 6px;
+      background: #2f2f2f;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.4rem 0 0.6rem;
+      max-width: 420px;
+    }
+    .exp-tenure-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 1.2s ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .exp-current::before { animation: none; }
+      .exp-tenure-fill { transition: none; }
+    }
     /* --- Back to Top button --- */
     .back-to-top {
       position: fixed;
@@ -355,10 +428,12 @@
         <h3>Akiko Sherman Infotech Pvt. Ltd.</h3>
     <span class="exp-role">Software Engineer</span>
 
-<div class="exp-meta">
-    <span class="exp-duration">15-Dec-2025 – Present :</span>
-    <span class="exp-duration" id="totalExperience"></span>
-</div>
+        <div class="exp-meta" data-start="2025-12-15" data-end="present">
+          <span class="exp-dates">📅 15 Dec 2025 – Present</span>
+          <span class="exp-tenure">⏱ <span class="exp-tenure-text"></span></span>
+          <span class="exp-current">Currently working</span>
+        </div>
+        <div class="exp-tenure-bar"><div class="exp-tenure-fill"></div></div>
         <ul>
           <li>Developing enterprise-level web applications using **Laravel** and **PHP**.</li>
           <li>Crafting dynamic, responsive front-ends with **React.js**.</li>
@@ -374,7 +449,11 @@
       <div class="exp-card">
         <h3>Wayone It Solutions </h3>
         <span class="exp-role">PHP AND LARAVEL Developer</span>
-        <span class="exp-duration">Aug 2024 – Dec 2025</span>
+        <div class="exp-meta" data-start="2024-08" data-end="2025-12">
+          <span class="exp-dates">📅 Aug 2024 – Dec 2025</span>
+          <span class="exp-tenure">⏱ <span class="exp-tenure-text"></span></span>
+        </div>
+        <div class="exp-tenure-bar"><div class="exp-tenure-fill"></div></div>
         <ul>
           <li>Developed scalable backend data and eCommerce platforms using PHP, LARAVEL, SQL, and Shopify.</li>
           <li>Tested and debugged code for functionality, performance, and security.</li>
@@ -388,7 +467,11 @@
       <div class="exp-card">
         <h3>Makkpress Technology</h3>
         <span class="exp-role">Junior Web Developer</span>
-        <span class="exp-duration">April 2024 – Aug 2024</span>
+        <div class="exp-meta" data-start="2024-04" data-end="2024-08">
+          <span class="exp-dates">📅 Apr 2024 – Aug 2024</span>
+          <span class="exp-tenure">⏱ <span class="exp-tenure-text"></span></span>
+        </div>
+        <div class="exp-tenure-bar"><div class="exp-tenure-fill"></div></div>
         <ul>
           <li>Assisted in building custom features for global eCommerce websites.</li>
           <li>Learned best practices in MVC architecture and clean code standards.</li>
@@ -634,57 +717,49 @@
     })();
 
 
-function calculateExperience() {
-    const joiningDate = new Date(2025, 11, 15);
-    const today = new Date();
+// Time worked at each company. Each .exp-meta carries data-start / data-end:
+// "YYYY-MM" (whole months, both months counted) or "YYYY-MM-DD"; "present" = today.
+(function () {
+  function monthsBetween(startStr, endStr) {
+    var s = startStr.split("-").map(Number);
+    var today = new Date();
+    var e = endStr === "present"
+      ? [today.getFullYear(), today.getMonth() + 1, today.getDate()]
+      : endStr.split("-").map(Number);
+    var months = (e[0] - s[0]) * 12 + (e[1] - s[1]);
+    if (s.length === 2 && e.length === 2) return months + 1; // month-only: count both months
+    var days = (e[2] || 1) - (s[2] || 1);
+    if (days < 0) months--;
+    if (days !== 0) months++; // a started month counts as a full month
+    return Math.max(months, 0);
+  }
 
-    if (today < joiningDate) {
-        document.getElementById("totalExperience").innerText =
-            "Total Experience: 0 Days";
-        return;
-    }
+  function label(total) {
+    if (total <= 0) return "Just joined";
+    var y = Math.floor(total / 12), m = total % 12, parts = [];
+    if (y) parts.push(y + " Year" + (y > 1 ? "s" : ""));
+    if (m) parts.push(m + " Month" + (m > 1 ? "s" : ""));
+    return parts.join(" ");
+  }
 
-    let years = today.getFullYear() - joiningDate.getFullYear();
-    let months = today.getMonth() - joiningDate.getMonth();
-    let days = today.getDate() - joiningDate.getDate();
+  var metas = document.querySelectorAll(".exp-meta[data-start]");
+  var totals = [];
+  metas.forEach(function (meta) {
+    var total = monthsBetween(meta.dataset.start, meta.dataset.end || "present");
+    totals.push(total);
+    var text = meta.querySelector(".exp-tenure-text");
+    if (text) text.textContent = label(total);
+  });
 
-    if (days < 0) {
-        months--;
-        const previousMonthDays = new Date(
-            today.getFullYear(),
-            today.getMonth(),
-            0
-        ).getDate();
-
-        days += previousMonthDays;
-    }
-
-    if (months < 0) {
-        years--;
-        months += 12;
-    }
-
-    // If even 1 extra day exists, count it as a full month
-    if (days > 0) {
-        months++;
-    }
-
-    // Convert 12 months into 1 year
-    if (months >= 12) {
-        years += Math.floor(months / 12);
-        months = months % 12;
-    }
-
-    let experience = [];
-
-    if (years > 0) experience.push(years + " Year" + (years > 1 ? "s" : ""));
-    if (months > 0) experience.push(months + " Month" + (months > 1 ? "s" : ""));
-
-    document.getElementById("totalExperience").innerText =
-        "Total Experience: " + (experience.join(" ") || "0 Days");
-}
-
-calculateExperience();
+  var longest = Math.max.apply(null, totals.concat([1]));
+  requestAnimationFrame(function () {
+    metas.forEach(function (meta, i) {
+      var bar = meta.nextElementSibling;
+      var fill = bar && bar.querySelector(".exp-tenure-fill");
+      if (fill) fill.style.width = Math.max(totals[i] / longest * 100, 4) + "%";
+    });
+  });
+})();
 
 
   </script>
