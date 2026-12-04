@@ -40,6 +40,14 @@
 
     /* The letter itself, on a paper-like sheet */
     .cl-paper { background: #fff; color: #1a1a1a; border-radius: 14px; padding: 3rem 3.2rem; box-shadow: 0 12px 40px rgba(0,0,0,0.45); border-top: 6px solid #ffbd39; font-family: Arial, Helvetica, sans-serif; font-size: 1rem; line-height: 1.65; }
+    .cl-head { display: flex; align-items: center; gap: 1.6rem; }
+    .cl-photo {
+      width: 110px; height: 110px; flex-shrink: 0;
+      border-radius: 50%;
+      object-fit: cover; object-position: center 22%;
+      border: 4px solid #ffbd39;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
     .cl-paper .name { font-size: 1.8rem; font-weight: 700; letter-spacing: 0.5px; margin: 0; color: #111; }
     .cl-paper .headline { font-weight: 700; margin: 0.15rem 0 0.4rem; color: #333; }
     .cl-paper .contact { font-size: 0.88rem; color: #444; margin: 0; }
@@ -54,12 +62,15 @@
       .nav-brand { margin-bottom: 0.5rem; }
       .cl-paper { padding: 1.8rem 1.3rem; font-size: 0.95rem; }
       .cl-top h1 { font-size: 1.6rem; }
+      .cl-head { flex-direction: column; text-align: center; gap: 1rem; }
+      .cl-photo { width: 96px; height: 96px; }
     }
     @media print {
       .navbar, .cl-top { display: none; }
       body { background: #fff; }
       .cl-wrap { margin: 0; }
       .cl-paper { box-shadow: none; border-top: 0; padding: 0; }
+      .cl-photo { display: none; }
     }
   </style>
 </head>
@@ -91,10 +102,14 @@
     </div>
 
     <article class="cl-paper">
-      <p class="name">JATIN MISHRA</p>
-      <p class="headline">Software Engineer | PHP, Laravel, React.js, Python, Django</p>
-      <p class="contact">Location: New Delhi, India | Phone: 91 98890 90837 | Email: <a href="mailto:jatinmishra2094011@gmail.com">jatinmishra2094011@gmail.com</a></p>
-      <p class="contact">LinkedIn: <a href="https://www.linkedin.com/in/jatin-mishra-659a16260" target="_blank">linkedin.com/in/jatin-mishra-659a16260</a> | Portfolio: <a href="https://jatinmishramca.netlify.app" target="_blank">jatinmishramca.netlify.app</a></p>
+      <header class="cl-head">
+        <div>
+          <p class="name">JATIN MISHRA</p>
+          <p class="headline">Software Engineer | PHP, Laravel, React.js, Python, Django</p>
+          <p class="contact">Location: New Delhi, India | Phone: 91 98890 90837 | Email: <a href="mailto:jatinmishra2094011@gmail.com">jatinmishra2094011@gmail.com</a></p>
+          <p class="contact">LinkedIn: <a href="https://www.linkedin.com/in/jatin-mishra-659a16260" target="_blank">linkedin.com/in/jatin-mishra-659a16260</a> | Portfolio: <a href="https://jatinmishramca.netlify.app" target="_blank">jatinmishramca.netlify.app</a></p>
+        </div>
+      </header>
       <hr>
 
       <p>Dear Hiring Manager,</p>
