@@ -448,6 +448,32 @@
         color: #eee;
         line-height: 1.6;
       }
+      .cert-thumb {
+        display: block;
+        margin-top: 1.2rem;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #333;
+        text-decoration: none;
+        transition: transform 0.2s, border-color 0.2s;
+      }
+      .cert-thumb img {
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+      }
+      .cert-thumb span {
+        display: block;
+        text-align: center;
+        padding: 0.55rem;
+        background: linear-gradient(45deg, #ffbd39, #ff6b35);
+        color: #181818;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+      .cert-thumb:hover { transform: translateY(-3px); border-color: #ffbd39; }
 
       /* Values & Philosophy */
       .values-section {
@@ -1176,11 +1202,11 @@
           <div class="timeline-item">
             <div class="timeline-content">
               <div class="timeline-year">2024</div>
-              <div class="timeline-title">PHP Full Stack Certification</div>
+              <div class="timeline-title">Python Full Stack Developer Certification</div>
               <div class="timeline-description">
-                Completed comprehensive PHP Full Stack course at Ducat IT
-                Training Center, mastering modern web development practices and
-                frameworks.
+                Completed the Python Full Stack Developer course at Ducat School
+                of AI (Jul – Nov 2024), building full-stack web applications
+                with Python and Django.
               </div>
             </div>
             <div class="timeline-dot"></div>
@@ -1310,14 +1336,18 @@
             </div>
           </div>
           <div class="education-card">
-            <h3>PHP Full Stack Course</h3>
-            <div class="institution">Ducat IT Training Center</div>
-            <div class="year">2024</div>
+            <h3>Python Full Stack Developer</h3>
+            <div class="institution">Ducat School of AI, Noida</div>
+            <div class="year">Jul 2024 – Nov 2024</div>
             <div class="description">
-              Comprehensive training in modern PHP development, including
-              frameworks, database design, and full-stack web application
-              development practices.
+              Certificate of completion for the Python Full Stack Developer
+              course, covering Python, Django and full-stack web application
+              development.
             </div>
+            <a href="../images/ducat-python-fullstack-certificate.png" target="_blank" class="cert-thumb" title="View certificate">
+              <img src="../images/ducat-python-fullstack-certificate.png" alt="Ducat Python Full Stack Developer certificate - Jatin Mishra" loading="lazy" />
+              <span>🎓 View Certificate</span>
+            </a>
           </div>
         </div>
       </div>
