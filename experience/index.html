@@ -391,29 +391,11 @@
       .back-to-top { bottom: 16px; left: 16px; width: 42px; height: 42px; font-size: 1.15rem; }
     }
 </style>
-</head>
+  <link rel="stylesheet" href="../css/site-shell.css" />
+  </head>
 <body>
 
-  <nav class="navbar">
-    <div class="nav-brand">
-      <span class="nav-profile-wrap"><img src="../images/jatinmishra-nav.jpg" alt="Jatin Mishra" class="nav-profile-img" /></span>
-      <span class="brand">Jatin Mishra</span>
-    </div>
-
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-      &#9776;
-    </button>
-
-    <div class="nav-links" id="nav-links">
-      <a href="../">Home</a>
-      <a href="../about/">About</a>
-      <a href="../experience/" style="color: var(--primary);">Experience</a>
-      <a href="../projects/">Projects</a>
-      <a href="../contact/">Contact</a>
-              <!-- <a href="../donation/">Support</a> -->
-
-    </div>
-  </nav>
+  <script src="../js/layout.js" data-part="header"></script>
 
   <div class="exp-container">
     <div class="exp-header">
@@ -536,9 +518,10 @@
           <span class="exp-edu-inst">Ducat School of AI, Noida</span>
           <span class="exp-edu-year">Jul 2024 – Nov 2024</span>
           <p>Certified course in Python, Django and full-stack web application development.</p>
-          <a href="../images/ducat-python-fullstack-certificate.png" data-lightbox data-caption="Python Full Stack Developer – Ducat School of AI (Jul – Nov 2024)" class="exp-project-link" style="display:inline-block; margin-top:0.6rem;">🎓 View Certificate →</a>
+          <a href="../images/certificates/ducat-python-fullstack-certificate.png" data-lightbox data-caption="Python Full Stack Developer – Ducat School of AI (Jul – Nov 2024)" class="exp-project-link" style="display:inline-block; margin-top:0.6rem;">🎓 View Certificate →</a>
         </div>
       </div>
+      <a href="../certificates/" class="exp-view-all">🏅 View All Certificates (6) →</a>
     </div>
 
     <div class="achievements" style="margin-top:2.5rem;">
@@ -580,93 +563,9 @@
     </div>
   </div>
 
-  <footer class="footer">
-    <div class="footer-grid">
-      
-      <div class="footer-column left">
-        <div class="footer-brand">
-          <div class="footer-brand-img-wrapper">
-            <img loading="lazy" src="../images/jatinmishra.jpg" alt="Jatin Mishra" class="footer-brand-img">
-            <div class="footer-brand-initials">JM</div>
-          </div>
-          <div class="footer-brand-text">
-            <h3>Jatin Mishra</h3>
-            <p>Full Stack Developer</p>
-          </div>
-        </div>
-        <p class="footer-about">
-          Passionate developer creating innovative web solutions. Specializing in modern technologies and user-centric design.
-        </p>
-        <div class="footer-social-links">
-          <a href="https://www.instagram.com/jatinmishra8?igsh=NWhiNHJ0NGp0bTgw" target="_blank" class="social-ig" title="Instagram">IG</a>
-          <a href="https://www.facebook.com/share/1Eh3G4v5Ro/" target="_blank" class="social-fb" title="Facebook">FB</a>
-          <a href="https://wa.me/919889090837" target="_blank" class="social-wa" title="WhatsApp">WA</a>
-          <a href="https://www.linkedin.com/in/jatin-mishra-659a16260" target="_blank" class="social-in" title="LinkedIn">IN</a>
-          <a href="https://github.com/jatinmishra123" target="_blank" class="social-gh" title="GitHub">GH</a>
-          <a href="mailto:jatinmishra2094011@gmail.com" class="social-mail" title="Email">@</a>
-        </div>
-      </div>
-      
-      <div class="footer-column center">
-        <h3>Quick Links</h3>
-        <div class="footer-quick-links">
-          <a href="../">🏠 Home</a>
-          <a href="../about/">👨‍💻 About Me</a>
-          <a href="../experience/">💼 Experience</a>
-          <a href="../projects/">🚀 Projects</a>
-          <a href="../contact/">📞 Contact</a>
-          <a href="../donation/">❤️ Support</a>
-        </div>
-        <div>
-          <a href="../Jatin_Mishra_Resume.pdf" download="Jatin_Mishra_Resume.pdf" target="_blank" class="footer-resume-btn">📄 Download Resume</a>
-          <a href="../Jatin_Mishra_Cover_Letter.pdf" download="Jatin_Mishra_Cover_Letter.pdf" class="footer-resume-btn" style="margin-left: 0.5rem">✉️ Download Cover Letter</a>
-        </div>
-      </div>
-      
-      <div class="footer-column right">
-        <h3>Technical Skills</h3>
-        <div class="footer-skills-list">
-          <p>🐘 PHP & Laravel</p>
-          <p>🛒 Magento</p>
-          <p>⚛️ React.js</p>
-          <p>🎨 HTML/CSS/JS</p>
-          <p>🗄️ MySQL & SQL</p>
-        </div>
-        <div class="footer-contact-list">
-          <p>📧 jatinmishra2094011@gmail.com</p>
-          <p>📞 +91 9889090837</p>
-          <p>📍 Delhi, India</p>
-        </div>
-      </div>
-      
-    </div>
-    
-    <div class="footer-bottom">
-      <div class="footer-bottom-content">
-        <div class="footer-bottom-text">
-          © <script>document.write(new Date().getFullYear());</script> Jatin Mishra.
-        </div>
-        <div class="footer-bottom-text footer-built-with">
-          <span class="emoji">🚀</span>
-          <span>Built with ❤️ & ☕</span>
-          <span class="emoji">💻</span>
-        </div>
-        <div class="footer-bottom-text footer-mishras">
-          <span>mishra's</span> 2.0.1
-        </div>
-      </div>
-    </div>
-  </footer>
+  <script src="../js/layout.js" data-part="footer"></script>
 
   <script>
-    const navToggle = document.getElementById("nav-toggle");
-    const navLinks = document.getElementById("nav-links");
-
-    if (navToggle) {
-      navToggle.addEventListener("click", () => {
-        navLinks.classList.toggle("show");
-      });
-    }
   </script>
   <script>
     window.onload = function () {

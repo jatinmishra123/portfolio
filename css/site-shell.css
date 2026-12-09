@@ -1,0 +1,96 @@
+/* Shared header + footer for every page. Markup comes from js/layout.js.
+   Classes are prefixed "site-" so each page's own CSS cannot clash with them. */
+
+/* ---------- Header ---------- */
+.site-nav {
+  background: rgba(24, 24, 24, 0.98);
+  position: sticky; top: 0; z-index: 1000;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 2rem;
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+  animation: site-nav-drop 0.7s cubic-bezier(.22,1,.36,1) both;
+}
+.site-nav *, .site-footer * { box-sizing: border-box; }
+.site-nav-brand { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; animation: site-brand-in 0.6s ease-out 0.15s both; }
+.site-nav-photo { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 2px solid #ffbd39; flex-shrink: 0; display: block; }
+.site-nav-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.site-nav-name { font-size: 1.5rem; color: #ffbd39; font-weight: 700; }
+.site-nav-toggle { display: none; background: none; border: none; color: #ffbd39; font-size: 1.8rem; cursor: pointer; padding: 0; line-height: 1; }
+.site-nav-links { display: flex; align-items: center; }
+.site-nav-links a { color: #fff; text-decoration: none; margin: 0 1rem; font-weight: 600; transition: color .2s; animation: site-link-in 0.4s ease-out both; }
+.site-nav-links a:hover, .site-nav-links a.active { color: #ffbd39; }
+.site-nav-links a:nth-child(1) { animation-delay: 0.26s; }
+.site-nav-links a:nth-child(2) { animation-delay: 0.33s; }
+.site-nav-links a:nth-child(3) { animation-delay: 0.40s; }
+.site-nav-links a:nth-child(4) { animation-delay: 0.47s; }
+.site-nav-links a:nth-child(5) { animation-delay: 0.54s; }
+.site-nav-links a:nth-child(6) { animation-delay: 0.61s; }
+@keyframes site-nav-drop { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes site-brand-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+@keyframes site-link-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+  margin-top: 2rem; padding: 2.5rem 2rem 1.5rem;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.3);
+  font-family: 'Poppins', sans-serif; color: #ccc;
+}
+.site-footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.site-footer-left { text-align: left; }
+.site-footer-center { text-align: center; }
+.site-footer-right { text-align: right; }
+.site-footer h3 { color: #ffbd39; margin: 0 0 1rem; font-size: 1.1rem; }
+.site-footer-brand { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.site-footer-photo { position: relative; flex-shrink: 0; }
+.site-footer-photo img { width: 50px; height: 50px; border-radius: 50%; border: 3px solid #ffbd39; object-fit: cover; display: block; }
+.site-footer-photo span { position: absolute; top: -5px; right: -5px; width: 18px; height: 18px; background: #ffbd39; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #181818; font-weight: bold; }
+.site-footer-brand h3 { margin: 0; font-size: 1.2rem; }
+.site-footer-brand p { margin: 0; font-size: 0.8rem; }
+.site-footer-about { line-height: 1.5; margin: 0 0 1rem; font-size: 0.9rem; }
+.site-footer-social { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.site-footer-social a { color: #fff; border-radius: 50%; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform .2s; font-size: 0.8rem; }
+.site-footer-social a:hover { transform: translateY(-2px); }
+.site-footer-social .ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.site-footer-social .fb { background: #1877f2; }
+.site-footer-social .wa { background: #25d366; }
+.site-footer-social .in { background: #0077b5; }
+.site-footer-social .gh { background: #333; }
+.site-footer-social .mail { background: #ea4335; }
+.site-footer-links { display: flex; flex-direction: column; gap: 0.6rem; }
+.site-footer-links a { color: #ccc; text-decoration: none; transition: color .2s; font-weight: 500; font-size: 0.9rem; }
+.site-footer-links a:hover { color: #ffbd39; }
+.site-footer-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem; }
+.site-footer-btn { background: linear-gradient(45deg, #ffbd39, #ff6b35); color: #181818; text-decoration: none; padding: 0.6rem 1.2rem; border-radius: 20px; font-weight: 600; display: inline-block; transition: transform .2s; font-size: 0.8rem; }
+.site-footer-btn:hover { transform: scale(1.05); }
+.site-footer-right p { margin: 0.3rem 0; font-size: 0.8rem; }
+.site-footer-contact { border-top: 1px solid #444; padding-top: 0.8rem; margin-top: 1rem; }
+.site-footer-bottom { border-top: 1px solid #444; margin-top: 2rem; padding-top: 1.5rem; }
+.site-footer-bar { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; }
+.site-footer-made { display: flex; gap: 0.8rem; align-items: center; font-weight: 500; }
+.site-footer-made .e { color: #ffbd39; font-size: 1rem; }
+.site-footer-ver span { color: #ffbd39; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .site-footer-grid { grid-template-columns: 1fr; }
+  .site-footer-left, .site-footer-center, .site-footer-right { text-align: center; }
+  .site-footer-brand, .site-footer-social { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .site-nav { padding: 0.7rem 1.5rem; border-radius: 0 0 12px 12px; }
+  .site-nav-toggle { display: block; }
+  .site-nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(24, 24, 24, 0.98); flex-direction: column; padding: 1rem 0; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18); border-radius: 0 0 18px 18px; }
+  .site-nav-links.show { display: flex; }
+  .site-nav-links a { width: 100%; text-align: center; margin: 0.5rem 0; padding: 0.8rem 1rem; }
+  .site-footer { padding: 2rem 1.2rem 1.2rem; }
+  .site-footer-bar { flex-direction: column; text-align: center; gap: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-nav, .site-nav-brand, .site-nav-links a { animation: none; }
+}
+@media print {
+  .site-nav, .site-footer { display: none; }
+}

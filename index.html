@@ -1079,26 +1079,10 @@
       .reveal-on .reveal { opacity: 1; transform: none; transition: none; }
     }
 </style>
+    <link rel="stylesheet" href="css/site-shell.css" />
   </head>
   <body>
-    <nav class="navbar">
-      <div class="nav-brand">
-        <span class="nav-profile-wrap"><img src="images/jatinmishra-nav.jpg" alt="Jatin Mishra" class="nav-profile-img" /></span>
-        <span class="brand">Jatin Mishra</span>
-      </div>
-
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-        &#9776;
-      </button>
-
-      <div class="nav-links" id="nav-links">
-        <a href="./" class="active">Home</a>
-        <a href="about/">About</a>
-        <a href="experience/">Experience</a>
-        <a href="projects/">Projects</a>
-        <a href="contact/">Contact</a>
-      </div>
-    </nav>
+    <script src="js/layout.js" data-part="header"></script>
 
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
@@ -1469,134 +1453,9 @@
       </div>
     </div>
 
-    <footer id="main-footer">
-      <div class="footer-main-grid">
-        <div class="footer-col-left">
-          <div class="brand-logo-group">
-            <div class="brand-logo-img-wrapper">
-              <img loading="lazy"
-                src="images/jatinmishra.jpg"
-                alt="Jatin Mishra"
-                class="brand-logo-img"
-              />
-              <div class="brand-logo-initials">JM</div>
-            </div>
-            <div class="brand-logo-text">
-              <h3>Jatin Mishra</h3>
-              <p>Full Stack Developer</p>
-            </div>
-          </div>
-          <p class="footer-about-text">
-            Passionate developer creating innovative web solutions. Specializing
-            in modern technologies and user-centric design.
-          </p>
-          <div class="footer-social-links">
-            <a
-              href="https://www.instagram.com/jatinmishra8?igsh=NWhiNHJ0NGp0bTgw"
-              target="_blank"
-              title="Instagram"
-              >IG</a
-            >
-            <a
-              href="https://www.facebook.com/share/1Eh3G4v5Ro/"
-              target="_blank"
-              title="Facebook"
-              >FB</a
-            >
-            <a
-              href="https://wa.me/919889090837"
-              target="_blank"
-              title="WhatsApp"
-              >WA</a
-            >
-            <a
-              href="https://www.linkedin.com/in/jatin-mishra-659a16260"
-              target="_blank"
-              title="LinkedIn"
-              >IN</a
-            >
-            <a
-              href="https://github.com/jatinmishra123"
-              target="_blank"
-              title="GitHub"
-              >GH</a
-            >
-            <a href="mailto:jatinmishra2094011@gmail.com" title="Email">@</a>
-          </div>
-        </div>
-
-        <div class="footer-col-center">
-          <h3>Quick Links</h3>
-          <div class="footer-quick-links">
-            <a href="./">🏠 Home</a>
-            <a href="about/">👨‍💻 About Me</a>
-            <a href="experience/">💼 Experience</a>
-            <a href="projects/">🚀 Projects</a>
-            <a href="contact/">📞 Contact</a>
-            <!-- <a href="donation/">❤️ Support</a> -->
-          </div>
-          <div class="footer-resume-btn-wrapper">
-            <a
-              href="Jatin_Mishra_Resume.pdf" download="Jatin_Mishra_Resume.pdf"
-              target="_blank"
-              class="footer-resume-btn"
-              >📄 Download Resume</a
-            >
-            <a
-              href="Jatin_Mishra_Cover_Letter.pdf"
-              download="Jatin_Mishra_Cover_Letter.pdf"
-              class="footer-resume-btn"
-              style="margin-left: 0.5rem; margin-top: 0.5rem; display: inline-block"
-              >✉️ Download Cover Letter</a
-            >
-          </div>
-        </div>
-
-        <div class="footer-col-right">
-          <h3>Technical Skills</h3>
-          <div class="footer-skills-list">
-            <p>🐘 PHP & Laravel</p>
-            <p>🛒 Magento</p>
-            <p>⚛️ React.js</p>
-            <p>🎨 HTML/CSS/JS</p>
-            <p>🗄️ MySQL & SQL</p>
-          </div>
-          <div class="footer-contact-info">
-            <p>📧 jatinmishra2094011@gmail.com</p>
-            <p>📞 +91 9889090837</p>
-            <p>📍 Delhi, India</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom-section">
-        <div class="footer-bottom-bar">
-          <div class="footer-copyright">
-            ©
-            <script>
-              document.write(new Date().getFullYear());
-            </script>
-            Jatin Mishra. .
-          </div>
-          <div class="footer-built-with">
-            <span>🚀</span>
-            <span>Built with ❤️ & ☕</span>
-            <span>💻</span>
-          </div>
-          <div class="footer-mishras"><span>mishra's</span> 2.0.1</div>
-        </div>
-      </div>
-    </footer>
+    <script src="js/layout.js" data-part="footer"></script>
     <script>
       // --- New Nav Toggle Script ---
-      const navToggle = document.getElementById("nav-toggle");
-      const navLinks = document.getElementById("nav-links");
-
-      if (navToggle) {
-        navToggle.addEventListener("click", () => {
-          navLinks.classList.toggle("show");
-        });
-      }
       // --- End Nav Toggle Script ---
 
       const roles = [
